@@ -29,7 +29,7 @@ img{max-width:100%}
   --paper:#f7f3e9; --paper-2:#ede7d8; --ink:#1f2430; --ink-soft:#6b6f79; --rule:#d9dade; --rule-strong:#bcc1ca;
   --accent:#2a5aa8; --accent-ink:#ffffff; --today-bg:#e2eaf7; --scrim:rgba(9,18,36,.5); --shadow:rgba(10,20,40,.28);
   --pen-blue:#2453a8; --pen-red:#b8352c;
-  --hl-y:rgba(255,212,0,.45); --hl-g:rgba(70,200,115,.36); --hl-p:rgba(255,100,165,.32); --hl-b:rgba(70,155,255,.32);
+  --hl-y:rgba(255,212,0,.45); --hl-o:rgba(255,150,30,.40); --hl-r:rgba(240,70,60,.32); --hl-p:rgba(255,100,165,.32); --hl-m:rgba(215,60,215,.28); --hl-v:rgba(140,90,230,.28); --hl-b:rgba(70,155,255,.32); --hl-c:rgba(40,200,235,.32); --hl-t:rgba(20,185,160,.30); --hl-g:rgba(70,200,115,.36); --hl-l:rgba(170,225,40,.45); --hl-k:rgba(130,135,150,.30);
   --t0:#2a5aa8; --t1:#1d7656; --t2:#a5461d; --t3:#7a3fa0; --t4:#a1287a; --t5:#56701a;
   --rem-bg:#e4ebf7; --rem-ink:#2a4f8f;
   --font-display:"Young Serif", Georgia, "Times New Roman", serif;
@@ -42,7 +42,7 @@ img{max-width:100%}
     --paper:#1c222d; --paper-2:#252c39; --ink:#e8e5dd; --ink-soft:#9ba1ac; --rule:#2c3443; --rule-strong:#3e4859;
     --accent:#88aff0; --accent-ink:#0e1a2f; --today-bg:#26344d; --scrim:rgba(0,0,0,.6); --shadow:rgba(0,0,0,.55);
     --pen-blue:#8db1f2; --pen-red:#f08c80;
-    --hl-y:rgba(255,212,0,.3); --hl-g:rgba(70,220,125,.26); --hl-p:rgba(255,100,165,.28); --hl-b:rgba(80,165,255,.3);
+    --hl-y:rgba(255,212,0,.3); --hl-o:rgba(255,150,40,.32); --hl-r:rgba(250,90,80,.32); --hl-p:rgba(255,100,165,.28); --hl-m:rgba(230,90,230,.30); --hl-v:rgba(160,120,245,.32); --hl-b:rgba(80,165,255,.3); --hl-c:rgba(60,210,240,.28); --hl-t:rgba(40,200,175,.28); --hl-g:rgba(70,220,125,.26); --hl-l:rgba(175,230,60,.30); --hl-k:rgba(170,175,190,.30);
     --t0:#8db1f2; --t1:#6fd3a8; --t2:#f0a07a; --t3:#c49cf0; --t4:#f08cc8; --t5:#b4d07a;
     --rem-bg:#26344d; --rem-ink:#a9c4f2;
     color-scheme:dark;
@@ -53,7 +53,7 @@ img{max-width:100%}
   --paper:#1c222d; --paper-2:#252c39; --ink:#e8e5dd; --ink-soft:#9ba1ac; --rule:#2c3443; --rule-strong:#3e4859;
   --accent:#88aff0; --accent-ink:#0e1a2f; --today-bg:#26344d; --scrim:rgba(0,0,0,.6); --shadow:rgba(0,0,0,.55);
   --pen-blue:#8db1f2; --pen-red:#f08c80;
-  --hl-y:rgba(255,212,0,.3); --hl-g:rgba(70,220,125,.26); --hl-p:rgba(255,100,165,.28); --hl-b:rgba(80,165,255,.3);
+  --hl-y:rgba(255,212,0,.3); --hl-o:rgba(255,150,40,.32); --hl-r:rgba(250,90,80,.32); --hl-p:rgba(255,100,165,.28); --hl-m:rgba(230,90,230,.30); --hl-v:rgba(160,120,245,.32); --hl-b:rgba(80,165,255,.3); --hl-c:rgba(60,210,240,.28); --hl-t:rgba(40,200,175,.28); --hl-g:rgba(70,220,125,.26); --hl-l:rgba(175,230,60,.30); --hl-k:rgba(170,175,190,.30);
   --t0:#8db1f2; --t1:#6fd3a8; --t2:#f0a07a; --t3:#c49cf0; --t4:#f08cc8; --t5:#b4d07a;
   --rem-bg:#26344d; --rem-ink:#a9c4f2;
   color-scheme:dark;
@@ -96,7 +96,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 /* ---------- the book ---------- */
 .book{position:relative;min-height:0;min-width:0;display:flex}
 .spread{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;border-radius:6px;box-shadow:0 1px 0 rgba(255,255,255,.06),0 18px 40px -12px var(--shadow)}
-.page{background:var(--paper);min-height:0;min-width:0;display:flex;flex-direction:column;padding:14px 20px 12px;position:relative}
+.page{box-sizing:border-box;background:var(--paper);min-height:0;min-width:0;display:flex;flex-direction:column;padding:14px 20px 12px;position:relative}
 .page.left{border-radius:6px 0 0 6px;box-shadow:inset -22px 0 24px -22px var(--shadow)}
 .page.right{border-radius:0 6px 6px 0;box-shadow:inset 22px 0 24px -22px var(--shadow)}
 @media (min-width:760px){
@@ -107,7 +107,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .phead h2{margin:0;font-family:var(--font-display);font-weight:400;font-size:22px;letter-spacing:.01em;text-wrap:balance}
 .pmeta{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 
-.days{flex:1;min-height:0;display:grid;grid-template-rows:repeat(7,minmax(0,1fr))}
+.days{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(5,minmax(0,1fr)) minmax(0,.62fr);column-gap:0}
+.day:not(.weekend){grid-column:1 / -1}
+.day.weekend[data-n="6"]{padding-right:14px}
+.day.weekend[data-n="7"]{padding-left:14px;box-shadow:inset 1px 0 0 var(--rule)}
+.day.weekend[data-n="7"].today::before{left:0}
 .day{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);border-top:1px solid var(--rule-strong);position:relative;cursor:pointer;outline:none}
 .day:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
 .day-h{display:flex;align-items:baseline;gap:8px;padding-top:5px;height:30px}
@@ -130,9 +134,17 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .rich b,.rich strong{font-weight:700}
 .rich s{text-decoration-thickness:1.5px}
 .rich mark.hl{color:inherit;background:var(--hl-y);border-radius:3px;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.rich mark.hl[data-c="g"]{background:var(--hl-g)}
+.rich mark.hl[data-c="o"]{background:var(--hl-o)}
+.rich mark.hl[data-c="r"]{background:var(--hl-r)}
 .rich mark.hl[data-c="p"]{background:var(--hl-p)}
+.rich mark.hl[data-c="m"]{background:var(--hl-m)}
+.rich mark.hl[data-c="v"]{background:var(--hl-v)}
 .rich mark.hl[data-c="b"]{background:var(--hl-b)}
+.rich mark.hl[data-c="c"]{background:var(--hl-c)}
+.rich mark.hl[data-c="t"]{background:var(--hl-t)}
+.rich mark.hl[data-c="g"]{background:var(--hl-g)}
+.rich mark.hl[data-c="l"]{background:var(--hl-l)}
+.rich mark.hl[data-c="k"]{background:var(--hl-k)}
 .rich .tag{font-weight:600;color:var(--t0)}
 .rich .tag.t1{color:var(--t1)} .rich .tag.t2{color:var(--t2)} .rich .tag.t3{color:var(--t3)} .rich .tag.t4{color:var(--t4)} .rich .tag.t5{color:var(--t5)}
 .rich .todo{padding-left:28px}
@@ -161,9 +173,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .tb.on{background:var(--today-bg);color:var(--accent)}
 .tsep{width:1px;height:22px;background:var(--rule-strong);margin:0 4px;flex:none}
 .tfill{flex:1}
-.hlpop{position:fixed;z-index:10000;display:flex;gap:6px;padding:8px;border-radius:12px;background:var(--paper);box-shadow:0 10px 30px -6px var(--shadow),0 0 0 1px var(--rule-strong)}
+.hlpop{position:fixed;z-index:10000;display:grid;grid-template-columns:repeat(7,34px);gap:8px;padding:10px;border-radius:12px;background:var(--paper);box-shadow:0 10px 30px -6px var(--shadow),0 0 0 1px var(--rule-strong)}
 .sw{width:34px;height:34px;border-radius:50%;border:1px solid var(--rule-strong);background:var(--hl-y)}
-.sw[data-c="g"]{background:var(--hl-g)} .sw[data-c="p"]{background:var(--hl-p)} .sw[data-c="b"]{background:var(--hl-b)}
+.sw[data-c="o"]{background:var(--hl-o)} .sw[data-c="r"]{background:var(--hl-r)} .sw[data-c="p"]{background:var(--hl-p)} .sw[data-c="m"]{background:var(--hl-m)} .sw[data-c="v"]{background:var(--hl-v)} .sw[data-c="b"]{background:var(--hl-b)} .sw[data-c="c"]{background:var(--hl-c)} .sw[data-c="t"]{background:var(--hl-t)} .sw[data-c="g"]{background:var(--hl-g)} .sw[data-c="l"]{background:var(--hl-l)} .sw[data-c="k"]{background:var(--hl-k)}
+.sw.last{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--accent)}
 .sw[data-c="none"]{background:var(--paper);display:grid;place-items:center;color:var(--ink-soft)}
 
 /* ---------- overlays ---------- */
@@ -279,9 +292,12 @@ button.mrow:hover{background:var(--paper-2)}
   .spread::-webkit-scrollbar{display:none}
   .page{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;border-radius:6px !important;box-shadow:0 14px 30px -14px var(--shadow) !important;padding:12px 16px 10px}
   .page.left{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-  .days{display:flex;flex-direction:column;flex:none}
+  .days{display:grid;grid-template-rows:none;grid-auto-rows:auto;flex:none}
   .day{grid-template-rows:auto auto}
   .dprev{min-height:calc(22px * 3);max-height:calc(22px * 7)}
+  .day.weekend .dprev{min-height:calc(22px * 2);max-height:calc(22px * 4)}
+  .day.weekend[data-n="6"]{padding-right:10px}
+  .day.weekend[data-n="7"]{padding-left:10px}
   .day.today::before{left:-16px}
   .ov:not(.dialog):not(.yearov){padding:0}
   .ov:not(.dialog) .panel,.ov:not(.dialog) .sheet-page{width:100%;height:100%;max-height:none;border-radius:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
@@ -467,10 +483,18 @@ label.btn{display:inline-flex;align-items:center;cursor:pointer}
 </div>
 
 <div class="hlpop" id="hlpop" hidden>
-  <button class="sw" data-c="y" aria-label="Giallo"></button>
-  <button class="sw" data-c="g" aria-label="Verde"></button>
-  <button class="sw" data-c="p" aria-label="Rosa"></button>
-  <button class="sw" data-c="b" aria-label="Azzurro"></button>
+  <button class="sw" data-c="y" aria-label="Giallo" title="Giallo"></button>
+  <button class="sw" data-c="o" aria-label="Arancione" title="Arancione"></button>
+  <button class="sw" data-c="r" aria-label="Rosso" title="Rosso"></button>
+  <button class="sw" data-c="p" aria-label="Rosa" title="Rosa"></button>
+  <button class="sw" data-c="m" aria-label="Fucsia" title="Fucsia"></button>
+  <button class="sw" data-c="v" aria-label="Viola" title="Viola"></button>
+  <button class="sw" data-c="b" aria-label="Blu" title="Blu"></button>
+  <button class="sw" data-c="c" aria-label="Azzurro" title="Azzurro"></button>
+  <button class="sw" data-c="t" aria-label="Turchese" title="Turchese"></button>
+  <button class="sw" data-c="g" aria-label="Verde" title="Verde"></button>
+  <button class="sw" data-c="l" aria-label="Lime" title="Lime"></button>
+  <button class="sw" data-c="k" aria-label="Grigio" title="Grigio"></button>
   <button class="sw" data-c="none" aria-label="Togli evidenziatura">✕</button>
 </div>
 <!-- login -->
@@ -781,8 +805,8 @@ function loadInk(id, u){
 }
 
 /* ================= sanitizing & serializing rich text ================= */
-const SENT = { 'rgb(1,2,3)': 'y', 'rgb(1,2,4)': 'g', 'rgb(1,2,5)': 'p', 'rgb(1,2,6)': 'b' };
-const SENT_OF = { y: 'rgb(1, 2, 3)', g: 'rgb(1, 2, 4)', p: 'rgb(1, 2, 5)', b: 'rgb(1, 2, 6)' };
+const SENT = { 'rgb(1,2,3)': 'y', 'rgb(1,2,4)': 'o', 'rgb(1,2,5)': 'r', 'rgb(1,2,6)': 'p', 'rgb(1,2,7)': 'm', 'rgb(1,2,8)': 'v', 'rgb(1,2,9)': 'b', 'rgb(1,2,10)': 'c', 'rgb(1,2,11)': 't', 'rgb(1,2,12)': 'g', 'rgb(1,2,13)': 'l', 'rgb(1,2,14)': 'k' };
+const SENT_OF = { y: 'rgb(1, 2, 3)', o: 'rgb(1, 2, 4)', r: 'rgb(1, 2, 5)', p: 'rgb(1, 2, 6)', m: 'rgb(1, 2, 7)', v: 'rgb(1, 2, 8)', b: 'rgb(1, 2, 9)', c: 'rgb(1, 2, 10)', t: 'rgb(1, 2, 11)', g: 'rgb(1, 2, 12)', l: 'rgb(1, 2, 13)', k: 'rgb(1, 2, 14)' };
 const INLINE = { B: 'b', STRONG: 'b', I: 'i', EM: 'i', U: 'u', S: 's', STRIKE: 's', DEL: 's', MARK: 'mark' };
 const DROP = new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','TEMPLATE','CANVAS','FIGCAPTION','SVG','IMG','VIDEO','AUDIO','LINK','META','INPUT','BUTTON','TEXTAREA','SELECT','TITLE','HEAD']);
 const BLOCKS = new Set(['DIV','P','LI','UL','OL','H1','H2','H3','H4','H5','H6','BLOCKQUOTE','PRE','SECTION','ARTICLE']);
@@ -792,7 +816,7 @@ const ID_RE = /^[a-z0-9-]{4,40}$/i;
 function wrapsFor(n){
   const out = [];
   const t = INLINE[n.tagName];
-  if (t === 'mark'){ const c = n.getAttribute('data-c'); out.push('mark:' + (/^[ygpb]$/.test(c) ? c : 'y')); }
+  if (t === 'mark'){ const c = n.getAttribute('data-c'); out.push('mark:' + (/^[yorpmvbctglk]$/.test(c) ? c : 'y')); }
   else if (t) out.push(t);
   const st = (n.getAttribute('style') || '').toLowerCase().replace(/\s/g, '');
   if (/font-weight:(bold|[6-9]00)/.test(st)) out.push('b');
@@ -1424,10 +1448,11 @@ function mountToolbar(host, kind, ed){
 let hlEd = null;
 function openHlPop(btn, ed){
   hlEd = ed;
+  const last = LS.get('ab.hl', 'y'); $$('#hlpop .sw').forEach(x => x.classList.toggle('last', x.dataset.c === last));
   const pop = $('#hlpop'); pop.hidden = false;
   const r = btn.getBoundingClientRect(), pw = pop.offsetWidth;
   pop.style.left = Math.max(8, Math.min(window.innerWidth - pw - 8, r.left + r.width / 2 - pw / 2)) + 'px';
-  pop.style.top = (r.bottom + 6) + 'px';
+  pop.style.top = Math.max(8, Math.min(window.innerHeight - pop.offsetHeight - 8, r.bottom + 6)) + 'px';
 }
 function closeHlPop(){ $('#hlpop').hidden = true; hlEd = null; }
 
@@ -1654,10 +1679,10 @@ const SHORTCUT_NAME = 'Promemoria Agenda';
 function addToCalendar(r){
   if (IS_IOS){
     const title = (r.text || 'Promemoria').replace(/[|\r\n]+/g, ' ').trim().slice(0, 300);
-    // Date first, in the Italian form iOS recognises reliably (gg/mm/aaaa hh:mm), then the title.
-    // The shortcut must read the date ONLY from the first piece, so numbers in the title can't confuse it.
     const d = remDate(r.at);
-    const when = pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    const hm = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    // one date only, in Italian: the shortcut turns it into a date with "Ottieni date dall'input"
+    const when = d.getDate() + ' ' + MESI[d.getMonth()] + ' ' + d.getFullYear() + ' alle ' + hm;
     const payload = when + '|' + title;
     location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(SHORTCUT_NAME) + '&input=text&text=' + encodeURIComponent(payload);
     return;
@@ -2202,7 +2227,7 @@ function init(){
   const pop = $('#hlpop');
   pop.addEventListener('pointerdown', e => e.preventDefault());
   pop.addEventListener('mousedown', e => e.preventDefault());
-  pop.addEventListener('click', e => { const b = e.target.closest('.sw'); if (!b || !hlEd) return; const ed = hlEd; closeHlPop(); applyHighlight(ed, b.dataset.c); });
+  pop.addEventListener('click', e => { const b = e.target.closest('.sw'); if (!b || !hlEd) return; const ed = hlEd; closeHlPop(); if (b.dataset.c !== 'none') LS.set('ab.hl', b.dataset.c); applyHighlight(ed, b.dataset.c); });
   document.addEventListener('pointerdown', e => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('[data-cmd="hl"]')) closeHlPop(); });
 
   document.addEventListener('keydown', e => {
